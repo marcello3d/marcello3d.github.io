@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+    html {
+      color-scheme: light dark;
+      font-family: 'Pontano Sans', 'Helvetica Neue', Helvetica, Arial,
+        sans-serif;
+      color: #000;
+      background: #fff;
+      font-size: 12pt;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      /* Frame unit: 1rem from 720px up, shrinking evenly to 5.5px on phones. */
+      --u: clamp(5.5px, 5.5px + (100vw - 375px) / 32.8, 1rem);
+    }
+    body {
+      max-width: 45em;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: #fa0f14;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 8.5vw, 28.9pt);
+      margin-top: -0.2em;
+      margin-bottom: 0.5em;
+    }
+
+    h2 {
+      font-size: 15pt;
+      text-align: center;
+    }
+
+    p {
+      margin: 0.6em 0;
+    }
+
+    h1,
+    h2 {
+      font-weight: normal;
+      letter-spacing: 0.1em;
+    }
+
+    #content {
+      position: relative;
+      padding: calc(8 * var(--u));
+    }
+
+    #box1,
+    #box2,
+    #box3 {
+      z-index: -1;
+      font-size: 12pt;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      box-sizing: border-box;
+      border: solid var(--u);
+      border-radius: calc(2 * var(--u));
+    }
+
+    #box1 {
+      border-color: rgba(238, 198, 135, 0.4);
+      border-top-left-radius: calc(6 * var(--u));
+      margin: var(--u) calc(5 * var(--u)) calc(5 * var(--u)) var(--u);
+    }
+
+    #box2 {
+      border-color: rgba(54, 53, 255, 0.4);
+      border-top-left-radius: calc(4 * var(--u));
+      border-bottom-right-radius: calc(4 * var(--u));
+      margin: calc(3 * var(--u));
+    }
+
+    #box3 {
+      border-color: rgba(250, 15, 20, 0.4);
+      border-bottom-right-radius: calc(6 * var(--u));
+      margin: calc(5 * var(--u)) var(--u) var(--u) calc(5 * var(--u));
+    }
+
+    .surname {
+      white-space: nowrap;
+    }
+
+    span.time {
+      color: #485277;
+      font-size: 80%;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    ul {
+      margin: 1em 0;
+      padding: 0;
+    }
+
+    li {
+      list-style: none;
+      padding-bottom: 0.5em;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        line-height: 1.5;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      h2 {
+        margin-top: 1.2em;
+      }
+
+      h1 + h2 {
+        margin-top: 0;
+      }
+
+      li {
+        padding-bottom: 0.8em;
+      }
+
+      span.time {
+        font-size: 87.5%;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        color: #e9e6e1;
+        background: #15151b;
+      }
+
+      a {
+        color: #ff7a75;
+      }
+
+      span.time {
+        color: #a4aed3;
+      }
+
+      #box1 {
+        border-color: rgba(238, 198, 135, 0.4);
+      }
+
+      #box2 {
+        border-color: rgba(98, 97, 255, 0.5);
+      }
+
+      #box3 {
+        border-color: rgba(250, 40, 45, 0.45);
+      }
+    }
+    </style>
+  </head>
+  <body>
+    <div id="content">
+      <div id="box1"></div>
+      <div id="box2"></div>
+      <div id="box3"></div>
+      <h1>Marcello <span class="surname">Bastéa-Forte</span></h1>
+      <h2>About</h2>
+      <p>I code, draw, hack, and design. It's hard to say where one starts and the other ends.</p>
+      <p>For the freshest, do check my <a rel="me" href="https://github.com/marcello3d">github</a>, <a rel="me" href="https://hci.social/@marcello3d">mastodon</a>, and, <i>groan</i>, <a rel="me" href="http://twitter.com/marcello3d">twitter</a>.</p>
+      <p>You can email me at marcello<code>@</code>cellosoft<code>.</code>com.</p>
+      <p>Thanks for visiting!</p>
+      <h2>Active projects</h2>
+      <ul>
+        <li><a href="https://www.descript.com/">Descript</a> — audio and video editing tools <span class="time">(since 2018)</span></li>
+        <li><a href="https://2draw.net/">2draw.net</a> — online drawing tools + community <small>(<a href="https://2draw.net/users/marcello/gallery/">my drawings</a>)</small> <span class="time">(since 2002)</span></li>
+        <li><a href="https://lascaux.studio/">Lascaux Studio</a> — free digital painting apps <span class="time">(since 2002)</span></li>
+      </ul>
+      <h2>Recent projects</h2>
+      <ul>
+        <li><a href="https://history-of-digital.2draw.net/">A History of Digital Painting</a> <span class="time">(2026)</span></li>
+        <li><a href="/scratch/lumkin/">Lumkin</a> — a bad vibecoded game for cardputer <span class="time">(2026)</span></li>
+      </ul>
+      <h2>Past projects</h2>
+      <ul>
+        <li><a href="https://github.com/marcello3d/trimerge">trimerge</a> and <a href="https://github.com/marcello3d/trimerge-sync">trimerge-sync</a> — live collaboration library <span class="time">(2019 - 2022)</span></li>
+        <li><a href="https://lascaux.studio/history/sketch-2/">lascaux sketch 2</a> — open source webgl drawing app <span class="time">(2014 - 2021)</span></li>
+        <li><a href="http://viv.ai/">viv.ai</a> / <a href="https://bixbydevelopers.com/">Bixby Developer Studio</a> — nlp/ai platform <span class="time">(2013 - 2018)</span></li>
+        <li><a href="https://npmjs.org/~marcello">various node.js modules</a> <span class="time">(2011 - 2016)</span></li>
+        <li><a href="https://github.com/marcello3d/node-mongolian">Mongolian DeadBeef</a> — mongodb driver for node.js <span class="time">(2011 to 2012)</span></li>
+        <li><a href="http://www.siri.com">Siri</a> — virtual personal assistant <span class="time">(2008 to 2012)</span></li>
+        <li><a href="http://jtablet.cellosoft.com/">JTablet Plugin</a> — Java library for accessing graphics tablet input <span class="time">(2003 to 2012)</span></li>
+        <li><a href="http://alt.cellosoft.com/">Alt Framework</a> — server-side javascript web framework <span class="time">(2006 to 2009)</span></li>
+      </ul>
+      <h2>Archived projects</h2>
+      <p>(courtesy of <a href="https://web.archive.org/">archive.org</a>)</p>
+      <ul>
+        <li><a href="https://web.archive.org/web/20101029202045/http://www.cs.unm.edu/~cello/processing/" class="unavailable">I LIKE PROCESSING</a> — interactive art java applets made with processing <span class="time">(2004 to 2006)</span></li>
+        <li><a href="https://web.archive.org/web/20130625054816/http://marcello.cellosoft.com/projects/squeal/" class="unavailable">SQueaL with Delight</a> — xml-based sql schema system prototype <span class="time">(2006)</span></li>
+        <li><a href="https://web.archive.org/web/20090329155558/http://www.cs.unm.edu/~cello/livingescher/" class="unavailable">living escher</a> — art exhibit in processing <span class="time">(2004)</span></li>
+        <li><a href="https://web.archive.org/web/20070527173519/http://www.cs.unm.edu/~cello/maya/readme.html" class="unavailable">maya</a> — collection of computer animations (also <a href="http://www.youtube.com/user/marcello3d/videos">on youtube</a>) <span class="time">(2002 to 2004)</span></li>
+        <li><a href="https://web.archive.org/web/20130509082207/http://www.cs.unm.edu/~cello/jsgen/" class="unavailable">jsgen</a> — utility for bridging C++ classes to JS in Spidermonkey <span class="time">(2004)</span></li>
+        <li><a href="https://web.archive.org/web/20130625053550/http://marcello.cellosoft.com/art/">art/</a> — old art archive <span class="time">(2001 to 2003)</span></li>
+      </ul>
+      <h2>Have a great day!</h2>
+    </div>
+  </body>
+</html>

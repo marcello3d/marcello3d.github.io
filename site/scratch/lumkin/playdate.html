@@ -1,0 +1,97 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Play Lumkin, Playdate version</title>
+<meta name=description content="Lumkin in black and white, with a D-pad, two buttons and a crank to turn. Plays in the browser.">
+<style>
+:root{color-scheme:light;--u:5px;--ink:#2a1f45}*{box-sizing:border-box}
+html,body{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;background:#f7b3cb;color:var(--ink);font:600 15px/1.4 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom))}.in{background:none}.in,html:has(.in){overscroll-behavior:auto}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;touch-action:none;-webkit-touch-callout:none}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#toy{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2)}.tall #toy{flex-direction:column;gap:calc(var(--u)*3)}
+#body{position:relative;flex:none;width:calc(var(--u)*76);height:calc(var(--u)*74);border-radius:calc(var(--u)*4);background:#ffc42e;box-shadow:inset 0 calc(var(--u)*.35) 0 #ffdc80,inset 0 calc(var(--u)*-.7) 0 #dd9c12,0 0 0 1px #b97f0a}
+#body>*{position:absolute}
+#face{left:calc(var(--u)*4);top:calc(var(--u)*4);width:calc(var(--u)*61);height:calc(var(--u)*37.5);background:#1d1b19;border-radius:calc(var(--u)*1.4);display:grid;place-items:center}
+#c,#shot{display:block;width:calc(var(--u)*58.8);height:calc(var(--u)*35.28);background:#b1afa8;grid-area:1/1}#shot{image-rendering:pixelated;object-fit:cover}
+#play{grid-area:1/1;align-self:end;margin-bottom:calc(var(--u)*3);z-index:1;background:#ffd35c;font-size:20px;font-weight:700;min-height:56px;padding:0 30px;border-radius:14px;box-shadow:0 5px 0 #b98b1c}#play:hover{background:#ffe08a}#wait{grid-area:1/1;z-index:1;background:#1d1b19;color:#d8d5cc;padding:8px 14px;border-radius:8px;text-align:center;max-width:90%}
+#menu{left:calc(var(--u)*67);top:calc(var(--u)*5);width:calc(var(--u)*6.4);height:calc(var(--u)*6.4);border-radius:50%;background:#f0b01c;box-shadow:inset 0 0 0 calc(var(--u)*.3) #c98d0c}#menu::before{content:'';position:absolute;inset:calc(var(--u)*-1.5)}#menu::after{content:'';position:absolute;inset:32%;border-radius:50%;background:#8d6104}
+.name{font-size:calc(var(--u)*2.3);line-height:1;color:#8d6104;font-weight:700;pointer-events:none}
+#dpad{left:calc(var(--u)*5);top:calc(var(--u)*45);width:calc(var(--u)*26);height:calc(var(--u)*26);background:none;touch-action:none;cursor:pointer}#dpad svg{width:100%;height:100%;display:block;overflow:visible}#dpad path{fill:#2b2722}#dpad .hit{fill:#6d655a;opacity:0}#dpad .hit.on{opacity:1}#dpad .tip{fill:#5b544a}
+.ab{width:calc(var(--u)*12);height:calc(var(--u)*12);border-radius:50%;background:#2b2722;color:#cfc7b6;font-size:calc(var(--u)*4.4);font-weight:700;box-shadow:0 calc(var(--u)*.6) 0 #b97f0a}.ab.on,#menu.on{filter:brightness(1.5);transform:translateY(calc(var(--u)*.4));box-shadow:none}
+#b{left:calc(var(--u)*45);top:calc(var(--u)*54)}#a{left:calc(var(--u)*60.5);top:calc(var(--u)*49)}
+#holes{left:calc(var(--u)*33.5);top:calc(var(--u)*66);width:calc(var(--u)*9);height:calc(var(--u)*3.4);background:radial-gradient(circle,#8d6104 28%,#0000 32%) 0 0/calc(var(--u)*1.7) calc(var(--u)*1.7)}
+#crank{position:relative;flex:none;width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;touch-action:none;cursor:grab;background:radial-gradient(circle,#0000 0 41%,#2a1f4526 41.5% 46.5%,#0000 47%)}#crank:active{cursor:grabbing}#crank:focus-visible{border-radius:50%}
+#arm{position:absolute;inset:0;pointer-events:none}#arm::before{content:'';position:absolute;left:calc(50% - var(--u)*1.7);top:calc(var(--u)*3);width:calc(var(--u)*3.4);height:calc(50% - var(--u)*1.3);background:linear-gradient(90deg,#8c8a87,#e6e4e0 45%,#a09d99);border-radius:calc(var(--u)*1.7)}#arm i{position:absolute;left:calc(50% - var(--u)*4.4);top:calc(var(--u)*-.4);width:calc(var(--u)*8.8);height:calc(var(--u)*8.8);border-radius:50%;background:#ffc42e;box-shadow:inset 0 0 0 calc(var(--u)*.7) #dd9c12,0 0 0 1px #b97f0a}
+#hub{position:absolute;inset:39%;border-radius:50%;background:#55524e;box-shadow:inset 0 0 0 calc(var(--u)*.6) #8c8a87;pointer-events:none}
+#bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 10px}#bar button,#bar a{min-height:44px;padding:0 15px;border-radius:12px;background:#fff;display:inline-flex;align-items:center;color:inherit;text-decoration:none}#bar button:hover,#bar a:hover{background:#ffd35c}#bar a{touch-action:auto}
+#keys{margin:0;text-align:center;padding:0 12px;max-width:760px}.in #home{display:none}.asleep #bar{visibility:hidden}@media(max-width:420px){#bar{gap:6px;padding:0 4px;font-size:14px}#bar button,#bar a{padding:0 11px}}@media(pointer:coarse){#keys{display:none}}@media(pointer:coarse) and (max-height:520px){body{flex-direction:row;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}#bar{flex-direction:column}}
+</style></head><body>
+<div id=toy><div id=body>
+<div id=face><canvas id=c width=400 height=240 role=img aria-label="Lumkin, the game"></canvas><div id=wait role=status>Waking up the land...</div></div>
+<button id=menu aria-label="Menu: map and songs"></button><span class=name style="left:calc(var(--u)*67);top:calc(var(--u)*12.6);width:calc(var(--u)*6.4);text-align:center">menu</span>
+<div id=dpad role=group aria-label="D-pad: walk"><svg viewBox="-13 -13 26 26" aria-hidden=true><path d="M-3.8-11.5q0-1 1-1h5.6q1 0 1 1v7.7h7.7q1 0 1 1v5.6q0 1-1 1h-7.7v7.7q0 1-1 1h-5.6q-1 0-1-1v-7.7h-7.7q-1 0-1-1v-5.6q0-1 1-1h7.7z"/><path class="hit" d="M-12.5-3.8h8.7v7.6h-8.7z"/><path class="hit" d="M3.8-3.8h8.7v7.6h-8.7z"/><path class="hit" d="M-3.8-12.5h7.6v8.7h-7.6z"/><path class="hit" d="M-3.8 3.8h7.6v8.7h-7.6z"/><path class=tip d="M-10.8 0l2.4-1.8v3.6zM10.8 0l-2.4-1.8v3.6zM0-10.8l-1.8 2.4h3.6zM0 10.8l-1.8-2.4h3.6z"/></svg></div>
+<div id=holes></div><button id=b class=ab tabindex=-1 aria-label="B button">B</button><button id=a class=ab tabindex=-1 aria-label="A button">A</button></div>
+<div id=crank role=img aria-label="Crank. Drag it round, or hold the square bracket keys."><div id=arm><i></i></div><div id=hub></div></div></div>
+<div id=bar><a id=home href="./">Lumkin</a><button id=map>Map</button><button id=egg>New egg</button><button id=snd aria-pressed=false>Sound: off</button></div>
+<p id=keys>Arrow keys walk, X is A, Z is B, Esc is the menu, M is sound. Drag the crank round, or hold [ or ]</p>
+<script>{
+const $=i=>document.getElementById(i),doc=document,inside=parent!=self;if(inside)doc.body.classList.add('in');
+// Sizes: --u is one millimetre of the real thing, whose body is 76 by 74. The picture is dots, so it gets a whole number of screen dots for each when that is close.
+const c=$('c'),x=c.getContext('2d',{alpha:false}),small=doc.createElement('canvas');small.width=400;small.height=240;const sx=small.getContext('2d',{alpha:false});let seen=0;
+function size(){const flat=matchMedia('(pointer:coarse) and (max-height:520px)').matches,w=innerWidth-(flat?$('bar').offsetWidth+110:0),h=innerHeight-(flat?16:$('bar').offsetHeight+$('keys').offsetHeight+44),tall=w<h*1.02;doc.body.classList.toggle('tall',tall);
+let u=Math.max(2,Math.min(9.5,tall?Math.min((w-8)/76,h/108):Math.min((w-16)/108,h/75)));const d=devicePixelRatio||1,want=u*58.8*d/400,k=Math.floor(want);if(k>=1&&k>want*.85)u=k*400/d/58.8;
+doc.documentElement.style.setProperty('--u',u+'px');const n=Math.min(4,Math.max(1,Math.ceil(u*58.8*d/400-.01)));if(c.width!=400*n){c.width=400*n;c.height=240*n}draw()}
+function draw(){x.imageSmoothingEnabled=false;if(seen)x.drawImage(small,0,0,c.width,c.height);else{x.fillStyle='#b1afa8';x.fillRect(0,0,c.width,c.height)}}
+// Buttons: bits as in core/src/pad.rs. `down` is everything pressed since the last frame, so a quick tap between two frames still counts.
+const LEFT=1,RIGHT=2,UP=4,DOWN=8,B=16,A=32,from={};let down=0,ask=0,turn=0;
+const held=()=>Object.values(from).reduce((a,b)=>a|b,0),hits=doc.querySelectorAll('.hit');
+const light=()=>{const h=held();$('a').classList.toggle('on',!!(h&A));$('b').classList.toggle('on',!!(h&B));hits.forEach((e,i)=>e.classList.toggle('on',!!(h>>i&1)))};
+const set=(who,bits)=>{down|=bits&~(from[who]||0);if(bits)from[who]=bits;else delete from[who];light()},letGo=()=>{for(const k in from)delete from[k];spin=0;light()};
+for(const[id,bit]of[['a',A],['b',B]]){const e=$(id);e.onpointerdown=v=>{v.preventDefault();e.setPointerCapture(v.pointerId);set(id,bit)};e.onpointerup=e.onpointercancel=e.onlostpointercapture=()=>set(id,0)}
+// The D-pad knows eight directions, and a thumb may slide over it. A second finger on it is ignored.
+{const e=$('dpad');let who=null;const at=v=>{const r=e.getBoundingClientRect(),X=v.clientX-r.x-r.width/2,Y=v.clientY-r.y-r.height/2,l=Math.hypot(X,Y);if(l<r.width*.07)return 0;return(X<-l*.383?LEFT:X>l*.383?RIGHT:0)|(Y<-l*.383?UP:Y>l*.383?DOWN:0)};
+e.onpointerdown=v=>{if(who!=null)return;v.preventDefault();who=v.pointerId;e.setPointerCapture(who);set('dpad',at(v))};e.onpointermove=v=>{if(v.pointerId==who)set('dpad',at(v))};e.onpointerup=e.onpointercancel=e.onlostpointercapture=v=>{if(v.pointerId==who){who=null;set('dpad',0)}}}
+// The crank: what counts is how far round the finger goes, clockwise being more. The wheel of a mouse turns it too, and so do [ and ].
+let angle=30,spin=0;const wind=d=>{turn+=d;angle=(angle+d)%360;$('arm').style.transform=`rotate(${angle}deg)`};wind(0);turn=0;
+{const e=$('crank');let who=null,was=0;const at=v=>{const r=e.getBoundingClientRect();return Math.atan2(v.clientX-r.x-r.width/2,r.y+r.height/2-v.clientY)*57.29578};
+const near=(a)=>((a%360)+540)%360-180;
+e.onpointerdown=v=>{if(who!=null)return;v.preventDefault();who=v.pointerId;e.setPointerCapture(who);was=at(v)};
+e.onpointermove=v=>{if(v.pointerId!=who)return;const r=e.getBoundingClientRect(),n=at(v);if(Math.hypot(v.clientX-r.x-r.width/2,v.clientY-r.y-r.height/2)<r.width*.08){was=n;return}wind(near(n-was));was=n};
+e.onpointerup=e.onpointercancel=e.onlostpointercapture=v=>{if(v.pointerId==who)who=null};
+e.addEventListener('wheel',v=>{if(v.ctrlKey||!W)return;v.preventDefault();wind(Math.max(-40,Math.min(40,v.deltaY*(v.deltaMode?12:.4))))},{passive:false})}
+// Keys. Tab is left alone, so that the page can still be walked through with it.
+const KEY={arrowleft:LEFT,arrowright:RIGHT,arrowup:UP,arrowdown:DOWN,x:A,a:A,' ':A,z:B,b:B,e:B};
+// [ and ] go by their place as well: many keyboards have other letters there, and need Alt for the brackets.
+const way=e=>e.key==']'||e.code=='BracketRight'?1:e.key=='['||e.code=='BracketLeft'?-1:0;
+addEventListener('keydown',e=>{if(W&&!e.metaKey&&(!e.ctrlKey||e.altKey)&&way(e)){spin=way(e);return}if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(!W||doc.activeElement?.closest?.('#bar,#menu')&&(k==' '||k=='enter'))return;
+if(KEY[k]){e.preventDefault();if(!e.repeat)set('key '+k,KEY[k])}else if(e.repeat){}else if(k=='escape')map();else if(k=='m')sound(!on)});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(KEY[k])set('key '+k,0);if(way(e)||k=='alt'||k=='altgraph')spin=0;/* A Mac says nothing of keys let go while Cmd is down. */if(k=='meta')letGo()});addEventListener('blur',letGo);
+// What the real one keeps in its system menu.
+const map=()=>{ask|=1};$('menu').onclick=$('map').onclick=map;$('egg').onclick=()=>{ask|=4};
+let ac,on=false,at=0;const sound=v=>{on=v;$('snd').textContent='Sound: '+(on?'on':'off');$('snd').setAttribute('aria-pressed',on);if(on){ac||=new AudioContext();ac.resume()}else ac?.suspend()};$('snd').onclick=()=>sound(!on);
+// After a click on one of them the keys belong to the game again.
+$('bar').addEventListener('pointerup',()=>setTimeout(()=>doc.activeElement?.blur?.()));$('menu').addEventListener('pointerup',()=>setTimeout(()=>doc.activeElement?.blur?.()));
+// The pet of this version, kept in this browser every second or two and whenever the page is left. Nothing is sent anywhere.
+let W,mem,im,kt=0,mine;const store=v=>{try{if(v)localStorage.lumkinPlaydate=v;return localStorage.lumkinPlaydate}catch(e){}};
+// Another tab, or this page brought back by the Back button, may hold an older pet: it must not replace a newer one.
+const moved=()=>{const s=store();return!!s&&s!=mine},back=()=>{if(W&&moved()){W=null;location.reload()}};addEventListener('pageshow',e=>{if(e.persisted)back()});
+function keep(){kt=performance.now();if(!W||doc.hidden&&moved())return;const v=W.snapshot();if(v)mine=store([...new Uint8Array(W.memory.buffer,v,W.save_len())].map(b=>b.toString(16).padStart(2,'0')).join(''))}
+addEventListener('pagehide',keep);doc.addEventListener('visibilitychange',()=>{if(doc.hidden){keep();letGo()}else back()});
+async function load(){const r=await fetch('files/lumkin-playdate.wasm');if(!r.ok)throw r.status;const w=(await WebAssembly.instantiate(await r.arrayBuffer(),{})).instance.exports;
+const L=w.save_len(),v=mine=store();let s=0;if(v&&v.length==2*L&&/^[0-9a-f]+$/.test(v)){new Uint8Array(w.memory.buffer,w.save_in(),L).set(v.match(/../g).map(a=>parseInt(a,16)));s=1}
+w.start(Math.random()*4294967295>>>0,s);W=w;$('wait').remove();requestAnimationFrame(t=>{last=t;requestAnimationFrame(go)})}
+let last=0,work=0,still=false;
+function go(t){if(!W)return;requestAnimationFrame(go);
+// Behind the other device on the home page it stands still: a hidden frame still gets its turns.
+if(inside&&frameElement?.getClientRects().length===0){if(!still){still=true;keep();letGo()}last=t;return}still=false;
+// 30 pictures a second, as on the real one.
+const gone=t-last;if(gone<31)return;last=t;const dt=gone/1e3,began=performance.now();if(spin)wind(spin*Math.min(dt,.1)*200);
+const h=held(),p=W.pad_frame(dt,work,turn,h|down,ask|down<<8);turn=0;ask=0;down=0;
+if(!im||mem!=W.memory.buffer||im.data.byteOffset!=p){mem=W.memory.buffer;im=new ImageData(new Uint8ClampedArray(mem,p,384000),400,240)}sx.putImageData(im,0,0);seen=1;draw();work=(performance.now()-began)/1e3;
+// Sound follows the browser's own clock, always a little ahead of it. When it is off the game still makes it, so songs go on.
+if(on&&ac.state=='running'){if(at<ac.currentTime+.01||at>ac.currentTime+.5)at=ac.currentTime+.06;while(at<ac.currentTime+.15){const N=512,a=new Int16Array(W.memory.buffer,W.sound(N),N),u=ac.createBuffer(1,N,16000),f=u.getChannelData(0);for(let i=0;i<N;i++)f[i]=a[i]/32768;const o=ac.createBufferSource();o.buffer=u;o.connect(ac.destination);o.start(at);at+=N/16000}}else W.sound(Math.min(4096,dt*16000|0));
+if(W.take_save()||t-kt>1500)keep()}
+const begin=()=>load().catch(e=>{$('wait').textContent='The game could not load. Check the connection and try again.'});
+// Inside the website it waits to be asked, behind a picture.
+if(inside){$('wait').remove();doc.body.classList.add('asleep');const i=new Image;i.id='shot';i.src='pictures/playdate.png';i.alt='';const b=doc.createElement('button');b.id='play';b.textContent='Play now';b.onclick=()=>{b.remove();doc.body.classList.remove('asleep');const d=doc.createElement('div');d.id='wait';d.setAttribute('role','status');d.textContent='Waking up the land...';i.remove();$('face').append(d);begin();focus()};$('face').append(i,b)}else begin();
+// iPhones ignore user-scalable=no, so stop double-tap and pinch zoom here. Buttons use pointer events and clicks of their own.
+for(const a of['touchmove','gesturestart','gesturechange','gestureend','dblclick'])doc.addEventListener(a,e=>{if(e.cancelable)e.preventDefault()},{passive:false});doc.addEventListener('touchend',e=>{if(e.cancelable&&!e.target.closest('#bar,#menu,#play'))e.preventDefault()},{passive:false});
+doc.oncontextmenu=e=>e.preventDefault();doc.addEventListener('pointerup',()=>{if(on&&ac?.state!='running')ac.resume()});addEventListener('resize',size);size();
+}</script></body></html>

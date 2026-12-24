@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Play Lumkin</title><meta name=description content="Look after a small moth-winged pet in a big hidden land. Plays in the browser.">
+<style>html,body{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}body{margin:0;background:#1a1826;color:#cfcbe6;font:14px system-ui;display:grid;place-items:center;min-height:100vh}.in,html:has(.in){overscroll-behavior:auto}canvas{touch-action:none;width:min(94vw,960px);border-radius:10px;display:block}p{text-align:center}#pad{display:none;user-select:none;-webkit-user-select:none;touch-action:none;padding:8px 10px env(safe-area-inset-bottom)}@media(pointer:coarse){#pad{display:block}#k{display:none}body{place-items:start center;padding-top:calc(env(safe-area-inset-top) + 36px);min-height:calc(100vh - 36px);box-sizing:border-box}canvas{width:min(100vw,calc((100dvh - 354px - env(safe-area-inset-top))*1.7778));margin:auto;border-radius:0}}@media(pointer:coarse) and (max-height:520px){body{padding-top:10px}canvas{width:min(100vw,calc((100dvh - 10px)*1.7778))}#pad{position:fixed;left:0;right:0;bottom:0;opacity:.72}.v{display:none}}
+.r{display:flex;justify-content:space-between;align-items:center;margin:8px 0}.b{background:#35314d;color:#fff;border-radius:12px;display:grid;place-items:center;font-weight:600;height:46px;min-width:46px;padding:0 6px;touch-action:none;-webkit-touch-callout:none}.b.on{filter:brightness(1.7)}.n .b{flex:1;margin:0 2px;min-width:0;color:#1c1636}
+#s{width:138px;height:138px;border-radius:50%;background:#2a2740;position:relative;touch-action:none}#t{width:58px;height:58px;border-radius:50%;background:#8f7bd8;position:absolute;left:40px;top:40px}.g{display:grid;grid-template-columns:repeat(2,86px);gap:10px}.in{background:#000;place-items:stretch}.in canvas{width:100vw;height:100vh;border-radius:0}.in #k,.in #home{display:none}#home{position:fixed;left:14px;top:max(10px,env(safe-area-inset-top));color:#ffd35c;font-weight:600;text-decoration:none;padding:6px 0;touch-action:auto}#wait{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}@media(pointer:coarse) and (max-height:520px){#home{display:none}}</style><a id=home href="./">Lumkin</a><div id=wait>Waking up the land...</div>
+<div><canvas id=c width=240 height=135></canvas><p id=k>Arrows walk · Z X C V jump · E use · A S D F G music · Tab map and songs · [ ] camera · \ shake · - = volume · M sound · K save &nbsp; <span id=f></span></p>
+<div id=pad><div class="r n"></div><div class=r><div id=s><div id=t></div></div><div class=g><div class=b data-k="enter" style="background:#d9863a;height:58px">Use</div><div class=b data-k=" " style="background:#5a9e5a;height:58px">Jump</div><div class=b data-k="tab">Map</div><div class=b id=w>Type</div><div class=b data-k="[">&#8634; Cam</div><div class=b data-k="]">Cam &#8635;</div><div class="b v" data-k="-">Quieter</div><div class="b v" data-k="=">Louder</div></div></div></div></div>
+<script>
+if(parent!=self)document.body.classList.add('in');
+const x=c.getContext('2d',{alpha:false}),K={},T={};let q=[],ac,at=0,last=0,n=0,ft=0,W,im,mem;
+onkeydown=e=>{ac||=new AudioContext();if(e.metaKey||e.ctrlKey)return;e.preventDefault();if(!e.repeat)K[e.key.toLowerCase()]=T[e.key.toLowerCase()]=1;if(e.key=='Enter')q.push(13);else if(e.key=='Backspace')q.push(8);else if(e.key.length==1&&e.key!=' ')q.push(e.key.charCodeAt(0))};
+onkeyup=e=>{if(e.key=='Meta')onblur();delete K[e.key.toLowerCase()]};onblur=()=>{for(const k in K)delete K[k]};
+const hex=b=>[...b].map(v=>v.toString(16).padStart(2,'0')).join(''),store=v=>{try{if(v)localStorage.lumkin=v;return localStorage.lumkin}catch(e){}};
+let kt=0,sent=0,mine;
+// Another tab, or this page brought back by the Back button, may hold an older pet: it must not replace a newer one.
+const moved=()=>{const s=store();return!!s&&s!=mine},back=()=>{if(W&&moved()){W=null;location.reload()}};addEventListener('pageshow',e=>{if(e.persisted)back()});
+// Kept in this browser every second or two and whenever the page is left. Nothing is sent anywhere.
+function keep(send){kt=performance.now();if(!W||document.hidden&&moved())return;const v=W.snapshot();if(!v)return;const h=hex(new Uint8Array(W.memory.buffer,v,W.save_len()));mine=store(h);sent=kt}
+onpagehide=()=>keep(1);document.addEventListener('visibilitychange',()=>{if(document.hidden)keep(1);else back()});
+let size=1,slow=0,spent=0,swap=0;c.style.imageRendering='pixelated';
+const get=async n=>(await WebAssembly.instantiate(await(await fetch('files/lumkin.wasm')).arrayBuffer(),{})).instance.exports;
+async function load(){W=await get(size);
+const L=W.save_len();let s=null,v=mine=store();if(v&&(v.length==2*L||v.length==128))s=Uint8Array.from(v.match(/../g),a=>parseInt(a,16));
+if(s){const m=new Uint8Array(W.memory.buffer,W.save_in(),L);m.fill(0);m.set(s)}W.start(Math.random()*4294967295>>>0,s?1:0);wait.remove();requestAnimationFrame(t=>{last=ft=t;requestAnimationFrame(go)})}
+let still=false;
+function go(t){if(!W)return;requestAnimationFrame(go);if(parent!=self&&frameElement?.getClientRects().length===0){if(!still){still=true;keep(1);onblur()}last=ft=t;n=0;return}still=false;const dt=Math.min(.1,Math.max(.001,(t-last)/1e3));last=t;const k=a=>K[a]||T[a]?1:0;
+let b=(k(' ')|k('z')|k('x')|k('c')|k('v'))|(k('enter')|k('q')|k('w')|k('e')|k('r'))<<1|k('tab')<<2|k('escape')<<3|k('\\')<<4,s=0;[...'asdfg'].forEach((a,i)=>s|=k(a)<<i);
+const began=performance.now(),p=W.frame(dt,k('arrowright')-k('arrowleft')+J[0],k('arrowup')-k('arrowdown')+J[1],b,k(']')-k('['),s,q.shift()||0);for(const a in T)delete T[a];
+// Judge by the time spent drawing, averaged over a second: a phone saving power may cap the frame rate by itself.
+spent+=performance.now()-began;if(++slow==60){slow=spent=0}
+if(!im||mem!=W.memory.buffer){mem=W.memory.buffer;const w=W.width(),h=W.height();if(c.width!=w){c.width=w;c.height=h}im=new ImageData(new Uint8ClampedArray(mem,p,w*h*4),w,h)}x.putImageData(im,0,0);
+// Sound follows the phone's own audio clock, always a little ahead of it.
+if(ac&&ac.state=='running'){if(at<ac.currentTime+.01||at>ac.currentTime+.5)at=ac.currentTime+.05;while(at<ac.currentTime+.12){const N=512,a=new Int16Array(W.memory.buffer,W.sound(N),N),u=ac.createBuffer(1,N,16000),h=u.getChannelData(0);for(let i=0;i<N;i++)h[i]=a[i]/32768;const o=ac.createBufferSource();o.buffer=u;o.connect(ac.destination);o.start(at);at+=N/16000}}else W.sound(dt*16000|0);
+if(W.take_save())keep(1);else if(t-kt>1500)keep(t-sent>20e3)
+if(++n%30==0){f.textContent=(30e3/(t-ft)).toFixed(0)+' fps';ft=t}}
+const J=[0,0];[...'asdfg'].forEach((a,i)=>{const e=document.createElement('div');e.className='b';e.dataset.k=a;e.textContent=a.toUpperCase();e.style.background=['#ff7a7a','#ffe066','#8fe07a','#74b4ff','#ff96d6'][i];document.querySelector('.n').append(e)});
+document.querySelectorAll('[data-k]').forEach(e=>{const a=e.dataset.k,up=()=>{delete K[a];e.classList.remove('on')};e.onpointerdown=v=>{v.preventDefault();ac||=new AudioContext();ac.resume();K[a]=T[a]=1;e.classList.add('on');if(a=='enter')q.push(13);else if(a.length==1&&(a>='a'||a=='-'||a=='='))q.push(a.charCodeAt(0))};e.onpointerup=e.onpointercancel=e.onpointerleave=up});
+s.onpointerdown=s.onpointermove=v=>{if(v.type=='pointerdown')s.setPointerCapture(v.pointerId);else if(!s.hasPointerCapture(v.pointerId))return;v.preventDefault();const r=s.getBoundingClientRect();let X=(v.clientX-r.x-69)/50,Y=(v.clientY-r.y-69)/50,l=Math.max(1,Math.hypot(X,Y));X/=l;Y/=l;t.style.left=40+X*40+'px';t.style.top=40+Y*40+'px';J[0]=Math.abs(X)<.2?0:X;J[1]=Math.abs(Y)<.2?0:-Y};
+s.onpointerup=s.onpointercancel=()=>{J[0]=J[1]=0;t.style.left=t.style.top='40px'};
+w.onpointerup=()=>{const v=prompt('Name your Lumkin (8 letters)');if(v){for(const h of v.slice(0,8))if(/[!-z]/.test(h))q.push(h.charCodeAt(0));q.push(13)}};document.oncontextmenu=e=>e.preventDefault();
+// iPhones ignore user-scalable=no, so stop double-tap and pinch zoom here. Buttons use pointer events, which still arrive.
+for(const a of['touchend','touchmove','gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(a,e=>{if(e.cancelable&&e.target.id!='home')e.preventDefault()},{passive:false});
+document.addEventListener('pointerup',()=>{if(ac&&ac.state!='running')ac.resume()});
+load().catch(e=>{wait.textContent='The game could not load. Check the connection and try again.'});
+// Inside the website's picture of a Cardputer: its keys light up with ours, and can be clicked.
+if(parent!=self){const tell=d=>e=>parent.postMessage({key:e.key.toLowerCase(),down:d},location.origin);addEventListener('keydown',tell(1));addEventListener('keyup',tell(0));addEventListener('message',e=>{if(e.origin!=location.origin||typeof e.data?.press!='string')return;const n=e.data.press;if(!e.data.down){delete K[n];return}ac||=new AudioContext();ac.resume();K[n]=T[n]=1;if(n=='enter')q.push(13);else if(n=='backspace')q.push(8);else if(n.length==1&&n!=' ')q.push(n.charCodeAt(0))})}
+</script>

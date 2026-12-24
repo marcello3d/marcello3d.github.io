@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Not "marcello-cellosoft-com": that Worker belongs to the Astro rebuild.
+  "name": "marcello-homepage",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./site"
+  },
+  "routes": [{ "pattern": "marcello.cellosoft.com", "custom_domain": true }],
+  "workers_dev": true
+}
