@@ -2,6 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Not "marcello-cellosoft-com": that Worker belongs to the Astro rebuild.
   "name": "marcello-homepage",
+  // /scratch/lumkin is a separate Worker, "lumkin", from the marcello3d/lumkin repo.
   "compatibility_date": "2026-12-23",
   "assets": {
     "directory": "./site"

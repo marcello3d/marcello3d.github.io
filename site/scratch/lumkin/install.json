@@ -1,2 +1,0 @@
-{ "name": "Lumkin", "version": "1.0", "new_install_prompt_erase": true, "new_install_improv_wait_time": 0,
-  "builds": [ { "chipFamily": "ESP32-S3", "parts": [ { "path": "files/lumkin-start.bin", "offset": 0 }, { "path": "files/lumkin-cardputer-adv.bin", "offset": 65536 } ] } ] }
