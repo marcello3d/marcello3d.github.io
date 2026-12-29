@@ -19,4 +19,6 @@ python3 -m http.server -d site   # preview
 npm run deploy                   # only after a yes
 ```
 
+Whenever you deploy, update `latest` (the default branch) too, so it always matches what is live. Push it after the deploy succeeds.
+
 The Worker is `marcello-homepage`. Do not deploy under the name `marcello-cellosoft-com`, which belongs to an Astro rebuild.
