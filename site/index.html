@@ -113,6 +113,23 @@
       padding-bottom: 0.5em;
     }
 
+    li.project {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8em;
+      padding-bottom: 0.9em;
+    }
+
+    li.project img {
+      display: block;
+      width: 96px;
+      height: 64px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 6px;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+    }
+
     @media (max-width: 600px) {
       body {
         line-height: 1.5;
@@ -181,14 +198,16 @@
       <p>Thanks for visiting!</p>
       <h2>Active projects</h2>
       <ul>
-        <li><a href="https://www.descript.com/">Descript</a> — audio and video editing tools <span class="time">(since 2018)</span></li>
-        <li><a href="https://2draw.net/">2draw.net</a> — online drawing tools + community <small>(<a href="https://2draw.net/users/marcello/gallery/">my drawings</a>)</small> <span class="time">(since 2002)</span></li>
-        <li><a href="https://history-of-digital.2draw.net/">A History of Digital Painting</a> — open source illustrated encyclopedia of drawing and painting apps <span class="time">(since 2026)</span></li>
-        <li><a href="https://lascaux.studio/">Lascaux Studio</a> — free digital painting apps <span class="time">(since 2002)</span></li>
+        <li class="project"><a href="https://www.descript.com/" tabindex="-1" aria-hidden="true"><img src="/thumbs/descript.webp" srcset="/thumbs/descript@2x.webp 2x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://www.descript.com/">Descript</a> — audio and video editing tools <span class="time">(since 2018)</span></div></li>
+        <li class="project"><a href="https://2draw.net/" tabindex="-1" aria-hidden="true"><img src="/thumbs/2draw.webp" srcset="/thumbs/2draw@2x.webp 2x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://2draw.net/">2draw.net</a> — online drawing tools + community <small>(<a href="https://2draw.net/users/marcello/gallery/">my drawings</a>)</small> <span class="time">(since 2002)</span></div></li>
+        <li class="project"><a href="https://history-of-digital.2draw.net/" tabindex="-1" aria-hidden="true"><img src="/thumbs/history.webp" srcset="/thumbs/history@2x.webp 2x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://history-of-digital.2draw.net/">A History of Digital Painting</a> — open source illustrated encyclopedia of drawing and painting apps <span class="time">(since 2026)</span></div></li>
+        <li class="project"><a href="https://lascaux.studio/" tabindex="-1" aria-hidden="true"><img src="/thumbs/lascaux.webp" srcset="/thumbs/lascaux@2x.webp 2x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://lascaux.studio/">Lascaux Studio</a> — free digital painting apps <span class="time">(since 2002)</span></div></li>
       </ul>
       <h2>Recent projects</h2>
       <ul>
-        <li><a href="/scratch/lumkin/">Lumkin</a> — a bad vibecoded game for cardputer <span class="time">(2026)</span></li>
+        <li class="project"><a href="/scratch/coconut-island/" tabindex="-1" aria-hidden="true"><img src="/thumbs/coconut.webp" srcset="/thumbs/coconut@2x.webp 2x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/coconut-island/">Coconut Island</a> — a family-made game about a rolling coconut, with every version playable <span class="time">(2026)</span></div></li>
+        <li class="project"><a href="/scratch/pdemu/" tabindex="-1" aria-hidden="true"><img src="/thumbs/pdemu.webp" srcset="/thumbs/pdemu@2x.webp 2x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/pdemu/">pdemu</a> — Playdate emulator for the browser that shows where the time goes <span class="time">(2026)</span></div></li>
+        <li class="project"><a href="/scratch/lumkin/" tabindex="-1" aria-hidden="true"><img src="/thumbs/lumkin.webp" srcset="/thumbs/lumkin@2x.webp 2x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/lumkin/">Lumkin</a> — a bad vibecoded game for cardputer <span class="time">(2026)</span></div></li>
       </ul>
       <h2>Past projects</h2>
       <ul>
