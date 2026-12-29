@@ -1,0 +1,22 @@
+# Notes for agents
+
+This repo is [marcello.cellosoft.com](https://marcello.cellosoft.com).
+
+## Never deploy without a preview
+
+Show a preview of the change (a screenshot or a preview URL) and wait for a yes before deploying. A request to make a change is not a yes to deploy it.
+
+## Layout
+
+- The whole page is `site/index.html`, written by hand.
+- Project thumbnails are in `site/thumbs/`: WebP, 96x64, plus a 192x128 `@2x` copy for retina screens.
+- Pages under `/scratch/` (Lumkin, pdemu, Coconut Island) are separate Workers from their own repos.
+
+## Preview and deploy
+
+```sh
+python3 -m http.server -d site   # preview
+npm run deploy                   # only after a yes
+```
+
+The Worker is `marcello-homepage`. Do not deploy under the name `marcello-cellosoft-com`, which belongs to an Astro rebuild.
