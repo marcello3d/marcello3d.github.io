@@ -34,8 +34,12 @@
 
     h1 {
       font-size: clamp(1.6rem, 8.5vw, 28.9pt);
-      margin-top: -0.2em;
+      margin-top: 0;
       margin-bottom: 0.5em;
+      /* Trim the space above the capitals, and pull in the M's own side gap,
+         so it sits the same distance from the top and left lines. */
+      text-box: trim-start cap alphabetic;
+      text-indent: -0.07em;
     }
 
     h2 {
@@ -184,7 +188,7 @@
 
       /* Give the text more width. */
       #content {
-        padding: calc(8 * var(--u)) calc(6.8 * var(--u));
+        padding: calc(6.8 * var(--u)) calc(6.8 * var(--u)) calc(8 * var(--u));
       }
 
       li.project {
