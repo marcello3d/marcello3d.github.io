@@ -135,6 +135,26 @@
       border: 1px solid rgba(128, 128, 128, 0.35);
     }
 
+    /* Wider screens: bigger pictures, with the description on its own row. */
+    @media (min-width: 601px) {
+      li.project {
+        gap: 1em;
+      }
+
+      li.project img {
+        width: 192px;
+        height: 128px;
+      }
+
+      li.project .sep {
+        display: none;
+      }
+
+      li.project .desc {
+        display: block;
+      }
+    }
+
     @media (max-width: 600px) {
       body {
         line-height: 1.5;
@@ -224,15 +244,15 @@
       <p>Thanks for visiting!</p>
       <h2>Active projects</h2>
       <ul>
-        <li class="project"><a href="https://2draw.net/" tabindex="-1" aria-hidden="true"><img src="/thumbs/2draw.webp" srcset="/thumbs/2draw.webp 96w, /thumbs/2draw@2x.webp 192w, /thumbs/2draw@3x.webp 288w, /thumbs/2draw@4x.webp 384w" sizes="(max-width: 600px) 128px, 96px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://2draw.net/">2draw.net</a> <span class="time">(since 2002)</span><span class="sep"> — </span><span class="desc">online drawing tools + community <small>(<a href="https://2draw.net/users/marcello/gallery/">my drawings</a>)</small></span></div></li>
-        <li class="project"><a href="https://lascaux.studio/" tabindex="-1" aria-hidden="true"><img src="/thumbs/lascaux.webp" srcset="/thumbs/lascaux.webp 96w, /thumbs/lascaux@2x.webp 192w, /thumbs/lascaux@3x.webp 288w, /thumbs/lascaux@4x.webp 384w" sizes="(max-width: 600px) 128px, 96px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://lascaux.studio/">Lascaux Studio</a> <span class="time">(since 2002)</span><span class="sep"> — </span><span class="desc">free digital painting apps</span></div></li>
-        <li class="project"><a href="https://history-of-digital.2draw.net/" tabindex="-1" aria-hidden="true"><img src="/thumbs/history.webp" srcset="/thumbs/history.webp 96w, /thumbs/history@2x.webp 192w, /thumbs/history@3x.webp 288w, /thumbs/history@4x.webp 384w" sizes="(max-width: 600px) 128px, 96px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://history-of-digital.2draw.net/">A History of Digital Painting</a> <span class="time">(since 2026)</span><span class="sep"> — </span><span class="desc">open source illustrated encyclopedia</span></div></li>
-        <li class="project"><a href="/scratch/coconut-island/" tabindex="-1" aria-hidden="true"><img src="/thumbs/coconut.webp" srcset="/thumbs/coconut.webp 96w, /thumbs/coconut@2x.webp 192w, /thumbs/coconut@3x.webp 288w, /thumbs/coconut@4x.webp 384w" sizes="(max-width: 600px) 128px, 96px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/coconut-island/">Coconut Island (devlog)</a> <span class="time">(2026)</span><span class="sep"> — </span><span class="desc">a cross platform vibe-coded adventure game</span></div></li>
+        <li class="project"><a href="https://2draw.net/" tabindex="-1" aria-hidden="true"><img src="/thumbs/2draw.webp" srcset="/thumbs/2draw.webp 96w, /thumbs/2draw@2x.webp 192w, /thumbs/2draw@3x.webp 288w, /thumbs/2draw@4x.webp 384w" sizes="(max-width: 600px) 128px, 192px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://2draw.net/">2draw.net</a> <span class="time">(since 2002)</span><span class="sep"> — </span><span class="desc">online drawing tools + community <small>(<a href="https://2draw.net/users/marcello/gallery/">my drawings</a>)</small></span></div></li>
+        <li class="project"><a href="https://lascaux.studio/" tabindex="-1" aria-hidden="true"><img src="/thumbs/lascaux.webp" srcset="/thumbs/lascaux.webp 96w, /thumbs/lascaux@2x.webp 192w, /thumbs/lascaux@3x.webp 288w, /thumbs/lascaux@4x.webp 384w" sizes="(max-width: 600px) 128px, 192px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://lascaux.studio/">Lascaux Studio</a> <span class="time">(since 2002)</span><span class="sep"> — </span><span class="desc">free digital painting apps</span></div></li>
+        <li class="project"><a href="https://history-of-digital.2draw.net/" tabindex="-1" aria-hidden="true"><img src="/thumbs/history.webp" srcset="/thumbs/history.webp 96w, /thumbs/history@2x.webp 192w, /thumbs/history@3x.webp 288w, /thumbs/history@4x.webp 384w" sizes="(max-width: 600px) 128px, 192px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://history-of-digital.2draw.net/">A History of Digital Painting</a> <span class="time">(since 2026)</span><span class="sep"> — </span><span class="desc">open source illustrated encyclopedia</span></div></li>
+        <li class="project"><a href="/scratch/coconut-island/" tabindex="-1" aria-hidden="true"><img src="/thumbs/coconut.webp" srcset="/thumbs/coconut.webp 96w, /thumbs/coconut@2x.webp 192w, /thumbs/coconut@3x.webp 288w, /thumbs/coconut@4x.webp 384w" sizes="(max-width: 600px) 128px, 192px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/coconut-island/">Coconut Island (devlog)</a> <span class="time">(2026)</span><span class="sep"> — </span><span class="desc">a cross platform vibe-coded adventure game</span></div></li>
       </ul>
       <h2>Recent projects</h2>
       <ul>
-        <li class="project"><a href="/scratch/pdemu/" tabindex="-1" aria-hidden="true"><img src="/thumbs/pdemu.webp" srcset="/thumbs/pdemu.webp 96w, /thumbs/pdemu@2x.webp 192w, /thumbs/pdemu@3x.webp 288w, /thumbs/pdemu@4x.webp 384w" sizes="(max-width: 600px) 128px, 96px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/pdemu/">pdemu</a> <span class="time">(2026)</span><span class="sep"> — </span><span class="desc">Playdate to WebAssembly compiler/chipset emulator</span></div></li>
-        <li class="project"><a href="/scratch/lumkin/" tabindex="-1" aria-hidden="true"><img src="/thumbs/lumkin.webp" srcset="/thumbs/lumkin.webp 96w, /thumbs/lumkin@2x.webp 192w, /thumbs/lumkin@3x.webp 288w, /thumbs/lumkin@4x.webp 384w" sizes="(max-width: 600px) 128px, 96px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/lumkin/">Lumkin</a> <span class="time">(2026)</span><span class="sep"> — </span><span class="desc">a bad vibecoded game for cardputer</span></div></li>
+        <li class="project"><a href="/scratch/pdemu/" tabindex="-1" aria-hidden="true"><img src="/thumbs/pdemu.webp" srcset="/thumbs/pdemu.webp 96w, /thumbs/pdemu@2x.webp 192w, /thumbs/pdemu@3x.webp 288w, /thumbs/pdemu@4x.webp 384w" sizes="(max-width: 600px) 128px, 192px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/pdemu/">pdemu</a> <span class="time">(2026)</span><span class="sep"> — </span><span class="desc">Playdate to WebAssembly compiler/chipset emulator</span></div></li>
+        <li class="project"><a href="/scratch/lumkin/" tabindex="-1" aria-hidden="true"><img src="/thumbs/lumkin.webp" srcset="/thumbs/lumkin.webp 96w, /thumbs/lumkin@2x.webp 192w, /thumbs/lumkin@3x.webp 288w, /thumbs/lumkin@4x.webp 384w" sizes="(max-width: 600px) 128px, 192px" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/lumkin/">Lumkin</a> <span class="time">(2026)</span><span class="sep"> — </span><span class="desc">a bad vibecoded game for cardputer</span></div></li>
       </ul>
       <h2>Past projects</h2>
       <ul>
