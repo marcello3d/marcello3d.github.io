@@ -9,7 +9,7 @@ Show a preview of the change (a screenshot or a preview URL) and wait for a yes 
 ## Layout
 
 - The whole page is `site/index.html`, written by hand.
-- Project thumbnails are in `site/thumbs/`: WebP, 96x64, plus a 192x128 `@2x` copy for retina screens.
+- Project thumbnails are in `site/thumbs/`: WebP, 96x64, plus 192x128 `@2x` and 288x192 `@3x` copies for retina screens.
 - Pages under `/scratch/` (Lumkin, pdemu, Coconut Island) are separate Workers from their own repos.
 
 ## Preview and deploy
