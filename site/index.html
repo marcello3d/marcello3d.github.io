@@ -193,6 +193,12 @@
 
       li.project {
         gap: 0.65em;
+        align-items: center;
+      }
+
+      /* Trim below the last line too, so the text centers on its letters. */
+      li.project div {
+        text-box: trim-both cap alphabetic;
       }
 
       li.project img {
