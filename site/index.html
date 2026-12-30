@@ -153,7 +153,7 @@
         margin-top: 0;
       }
 
-      /* Give the text more width, and each project name its own line. */
+      /* Give the text more width, and put descriptions under the name and year. */
       #content {
         padding: calc(8 * var(--u)) calc(6.8 * var(--u));
       }
@@ -174,15 +174,11 @@
         text-wrap: pretty;
       }
 
-      li.project div > a {
-        display: block;
-      }
-
       .sep {
         display: none;
       }
 
-      li.project .time {
+      .desc {
         display: block;
       }
 
@@ -235,36 +231,36 @@
       <p>Thanks for visiting!</p>
       <h2>Active projects</h2>
       <ul>
-        <li class="project"><a href="https://2draw.net/" tabindex="-1" aria-hidden="true"><img src="/thumbs/2draw.webp" srcset="/thumbs/2draw@2x.webp 2x, /thumbs/2draw@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://2draw.net/">2draw.net</a><span class="sep"> — </span>online drawing tools + community <small>(<a href="https://2draw.net/users/marcello/gallery/">my drawings</a>)</small> <span class="time">(since 2002)</span></div></li>
-        <li class="project"><a href="https://history-of-digital.2draw.net/" tabindex="-1" aria-hidden="true"><img src="/thumbs/history.webp" srcset="/thumbs/history@2x.webp 2x, /thumbs/history@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://history-of-digital.2draw.net/">A History of Digital Painting</a><span class="sep"> — </span>open source illustrated encyclopedia <span class="time">(since 2026)</span></div></li>
-        <li class="project"><a href="https://lascaux.studio/" tabindex="-1" aria-hidden="true"><img src="/thumbs/lascaux.webp" srcset="/thumbs/lascaux@2x.webp 2x, /thumbs/lascaux@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://lascaux.studio/">Lascaux Studio</a><span class="sep"> — </span>free digital painting apps <span class="time">(since 2002)</span></div></li>
-        <li class="project"><a href="/scratch/coconut-island/" tabindex="-1" aria-hidden="true"><img src="/thumbs/coconut.webp" srcset="/thumbs/coconut@2x.webp 2x, /thumbs/coconut@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/coconut-island/">Coconut Island (devlog)</a><span class="sep"> — </span>a cross platform vibe-coded adventure game <span class="time">(since 2026)</span></div></li>
+        <li class="project"><a href="https://2draw.net/" tabindex="-1" aria-hidden="true"><img src="/thumbs/2draw.webp" srcset="/thumbs/2draw@2x.webp 2x, /thumbs/2draw@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://2draw.net/">2draw.net</a> <span class="time">(since 2002)</span><span class="sep"> — </span><span class="desc">online drawing tools + community <small>(<a href="https://2draw.net/users/marcello/gallery/">my drawings</a>)</small></span></div></li>
+        <li class="project"><a href="https://history-of-digital.2draw.net/" tabindex="-1" aria-hidden="true"><img src="/thumbs/history.webp" srcset="/thumbs/history@2x.webp 2x, /thumbs/history@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://history-of-digital.2draw.net/">A History of Digital Painting</a> <span class="time">(since 2026)</span><span class="sep"> — </span><span class="desc">open source illustrated encyclopedia</span></div></li>
+        <li class="project"><a href="https://lascaux.studio/" tabindex="-1" aria-hidden="true"><img src="/thumbs/lascaux.webp" srcset="/thumbs/lascaux@2x.webp 2x, /thumbs/lascaux@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="https://lascaux.studio/">Lascaux Studio</a> <span class="time">(since 2002)</span><span class="sep"> — </span><span class="desc">free digital painting apps</span></div></li>
+        <li class="project"><a href="/scratch/coconut-island/" tabindex="-1" aria-hidden="true"><img src="/thumbs/coconut.webp" srcset="/thumbs/coconut@2x.webp 2x, /thumbs/coconut@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/coconut-island/">Coconut Island (devlog)</a> <span class="time">(since 2026)</span><span class="sep"> — </span><span class="desc">a cross platform vibe-coded adventure game</span></div></li>
       </ul>
       <h2>Recent projects</h2>
       <ul>
-        <li class="project"><a href="/scratch/pdemu/" tabindex="-1" aria-hidden="true"><img src="/thumbs/pdemu.webp" srcset="/thumbs/pdemu@2x.webp 2x, /thumbs/pdemu@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/pdemu/">pdemu</a><span class="sep"> — </span>Playdate to WebAssembly compiler/chipset emulator <span class="time">(2026)</span></div></li>
-        <li class="project"><a href="/scratch/lumkin/" tabindex="-1" aria-hidden="true"><img src="/thumbs/lumkin.webp" srcset="/thumbs/lumkin@2x.webp 2x, /thumbs/lumkin@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/lumkin/">Lumkin</a><span class="sep"> — </span>a bad vibecoded game for cardputer <span class="time">(2026)</span></div></li>
+        <li class="project"><a href="/scratch/pdemu/" tabindex="-1" aria-hidden="true"><img src="/thumbs/pdemu.webp" srcset="/thumbs/pdemu@2x.webp 2x, /thumbs/pdemu@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/pdemu/">pdemu</a> <span class="time">(2026)</span><span class="sep"> — </span><span class="desc">Playdate to WebAssembly compiler/chipset emulator</span></div></li>
+        <li class="project"><a href="/scratch/lumkin/" tabindex="-1" aria-hidden="true"><img src="/thumbs/lumkin.webp" srcset="/thumbs/lumkin@2x.webp 2x, /thumbs/lumkin@3x.webp 3x" alt="" width="96" height="64" loading="lazy" /></a><div><a href="/scratch/lumkin/">Lumkin</a> <span class="time">(2026)</span><span class="sep"> — </span><span class="desc">a bad vibecoded game for cardputer</span></div></li>
       </ul>
       <h2>Past projects</h2>
       <ul>
-        <li><a href="https://github.com/marcello3d/trimerge">trimerge</a> and <a href="https://github.com/marcello3d/trimerge-sync">trimerge-sync</a> — live collaboration library <span class="time">(2019 - 2022)</span></li>
-        <li><a href="https://lascaux.studio/history/sketch-2/">lascaux sketch 2</a> — open source webgl drawing app <span class="time">(2014 - 2021)</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Viv_(software)">viv.ai</a> / <a href="https://bixbydevelopers.com/">Bixby Developer Studio</a> — nlp/ai platform <span class="time">(2013 - 2018)</span></li>
+        <li><a href="https://github.com/marcello3d/trimerge">trimerge</a> and <a href="https://github.com/marcello3d/trimerge-sync">trimerge-sync</a> <span class="time">(2019 - 2022)</span><span class="sep"> — </span><span class="desc">live collaboration library</span></li>
+        <li><a href="https://lascaux.studio/history/sketch-2/">lascaux sketch 2</a> <span class="time">(2014 - 2021)</span><span class="sep"> — </span><span class="desc">open source webgl drawing app</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Viv_(software)">viv.ai</a> / <a href="https://bixbydevelopers.com/">Bixby Developer Studio</a> <span class="time">(2013 - 2018)</span><span class="sep"> — </span><span class="desc">nlp/ai platform</span></li>
         <li><a href="https://npmjs.org/~marcello">various node.js modules</a> <span class="time">(2011 - 2016)</span></li>
-        <li><a href="https://github.com/marcello3d/node-mongolian">Mongolian DeadBeef</a> — mongodb driver for node.js <span class="time">(2011 to 2012)</span></li>
-        <li><a href="http://www.siri.com">Siri</a> — virtual personal assistant <span class="time">(2008 to 2012)</span></li>
-        <li><a href="http://jtablet.cellosoft.com/">JTablet Plugin</a> — Java library for accessing graphics tablet input <span class="time">(2003 to 2012)</span></li>
-        <li><a href="http://alt.cellosoft.com/">Alt Framework</a> — server-side javascript web framework <span class="time">(2006 to 2009)</span></li>
+        <li><a href="https://github.com/marcello3d/node-mongolian">Mongolian DeadBeef</a> <span class="time">(2011 to 2012)</span><span class="sep"> — </span><span class="desc">mongodb driver for node.js</span></li>
+        <li><a href="http://www.siri.com">Siri</a> <span class="time">(2008 to 2012)</span><span class="sep"> — </span><span class="desc">virtual personal assistant</span></li>
+        <li><a href="http://jtablet.cellosoft.com/">JTablet Plugin</a> <span class="time">(2003 to 2012)</span><span class="sep"> — </span><span class="desc">Java library for accessing graphics tablet input</span></li>
+        <li><a href="http://alt.cellosoft.com/">Alt Framework</a> <span class="time">(2006 to 2009)</span><span class="sep"> — </span><span class="desc">server-side javascript web framework</span></li>
       </ul>
       <h2>Archived projects</h2>
       <p>(courtesy of <a href="https://web.archive.org/">archive.org</a>)</p>
       <ul>
-        <li><a href="https://web.archive.org/web/20101029202045/http://www.cs.unm.edu/~cello/processing/" class="unavailable">I LIKE PROCESSING</a> — interactive art java applets made with processing <span class="time">(2004 to 2006)</span></li>
-        <li><a href="https://web.archive.org/web/20130625054816/http://marcello.cellosoft.com/projects/squeal/" class="unavailable">SQueaL with Delight</a> — xml-based sql schema system prototype <span class="time">(2006)</span></li>
-        <li><a href="https://web.archive.org/web/20090329155558/http://www.cs.unm.edu/~cello/livingescher/" class="unavailable">living escher</a> — art exhibit in processing <span class="time">(2004)</span></li>
-        <li><a href="https://web.archive.org/web/20070527173519/http://www.cs.unm.edu/~cello/maya/readme.html" class="unavailable">maya</a> — collection of computer animations (also <a href="http://www.youtube.com/user/marcello3d/videos">on youtube</a>) <span class="time">(2002 to 2004)</span></li>
-        <li><a href="https://web.archive.org/web/20130509082207/http://www.cs.unm.edu/~cello/jsgen/" class="unavailable">jsgen</a> — utility for bridging C++ classes to JS in Spidermonkey <span class="time">(2004)</span></li>
-        <li><a href="https://web.archive.org/web/20130625053550/http://marcello.cellosoft.com/art/">art/</a> — old art archive <span class="time">(2001 to 2003)</span></li>
+        <li><a href="https://web.archive.org/web/20101029202045/http://www.cs.unm.edu/~cello/processing/" class="unavailable">I LIKE PROCESSING</a> <span class="time">(2004 to 2006)</span><span class="sep"> — </span><span class="desc">interactive art java applets made with processing</span></li>
+        <li><a href="https://web.archive.org/web/20130625054816/http://marcello.cellosoft.com/projects/squeal/" class="unavailable">SQueaL with Delight</a> <span class="time">(2006)</span><span class="sep"> — </span><span class="desc">xml-based sql schema system prototype</span></li>
+        <li><a href="https://web.archive.org/web/20090329155558/http://www.cs.unm.edu/~cello/livingescher/" class="unavailable">living escher</a> <span class="time">(2004)</span><span class="sep"> — </span><span class="desc">art exhibit in processing</span></li>
+        <li><a href="https://web.archive.org/web/20070527173519/http://www.cs.unm.edu/~cello/maya/readme.html" class="unavailable">maya</a> <span class="time">(2002 to 2004)</span><span class="sep"> — </span><span class="desc">collection of computer animations (also <a href="http://www.youtube.com/user/marcello3d/videos">on youtube</a>)</span></li>
+        <li><a href="https://web.archive.org/web/20130509082207/http://www.cs.unm.edu/~cello/jsgen/" class="unavailable">jsgen</a> <span class="time">(2004)</span><span class="sep"> — </span><span class="desc">utility for bridging C++ classes to JS in Spidermonkey</span></li>
+        <li><a href="https://web.archive.org/web/20130625053550/http://marcello.cellosoft.com/art/">art/</a> <span class="time">(2001 to 2003)</span><span class="sep"> — </span><span class="desc">old art archive</span></li>
       </ul>
       <h2>Have a great day!</h2>
     </div>
