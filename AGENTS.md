@@ -11,7 +11,7 @@ Show a preview of the change (a screenshot or a preview URL) and wait for a yes 
 - The whole page is `site/index.html`, written by hand.
 - Project thumbnails are in `site/thumbs/`: WebP, 96x64, plus 192x128 `@2x` and 288x192 `@3x` and 384x256 `@4x` and 576x384 `@6x` copies for retina screens.
 - The social card is `site/social.jpg`, 1200x630: overlapping, angled project screenshots over the frame: name top left, pictures from bottom left round to top right.
-- Pages under `/scratch/` (Lumkin, pdemu, Coconut Island) are separate Workers from their own repos.
+- Projects live at `/projects/<year>/<name>/`. Lumkin, pdemu and Coconut Island are separate Workers from their own repos, which also redirect their old `/scratch/<name>` addresses.
 
 ## Preview and deploy
 
